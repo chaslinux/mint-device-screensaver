@@ -29,7 +29,9 @@ sudo apt install -y \
     gir1.2-cogl-1.0 \
     gir1.2-rsvg-2.0 \
     libcairo2 \
-    librsvg2-2
+    librsvg2-2 \
+    adwaita-icon-theme \
+    gnome-colors-common
 
 
 echo

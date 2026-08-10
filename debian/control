@@ -17,6 +17,7 @@ Depends:
  gir1.2-gtkclutter-1.0,
  gir1.2-rsvg-2.0,
  adwaita-icon-theme,
+ gnome-colors-common,
  ${misc:Depends}
 Description: Animated GTK device screensaver
  An animated GTK and Clutter based screensaver displaying
