@@ -37,6 +37,8 @@ if ! command -v cinnamon-screensaver-command >/dev/null 2>&1; then
 
 fi
 
+echo "Updating repository information"
+sudo apt update
 
 echo "Installing required dependencies..."
 

@@ -31,7 +31,8 @@ sudo apt install -y \
     libcairo2 \
     librsvg2-2 \
     adwaita-icon-theme \
-    gnome-colors-common
+    gnome-colors-common \
+    debhelper
 
 
 echo
