@@ -17,6 +17,7 @@ Mint Device Screensaver is a standalone visual screensaver application built wit
 * Fullscreen animated screensaver window
 * GTK and Clutter based rendering
 * Floating SVG device icons
+* Selectable Adwaita and GNOME Colors icon sets
 * Particle background effects
 * Dynamic animated colour transitions
 * Graphical settings application
@@ -42,6 +43,7 @@ The graphical settings application allows users to configure:
 
 * Animation speed
 * Background colour
+* Icon set selection
 * Mouse movement exit behavior
 * Resetting preferences to defaults
 
@@ -212,7 +214,15 @@ Available configuration options include:
 
 * Animation speed
 * Background colour
+* Icon set
 * Mouse exit behavior
+
+The available icon sets are:
+
+* `adwaita` — Adwaita device icons
+* `gnome-colors` — GNOME Colors application icons
+
+The icon set can be selected from the graphical settings application.
 
 Most users should configure the application through the settings window rather than editing the configuration file manually.
 
