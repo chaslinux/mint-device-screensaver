@@ -2,10 +2,10 @@
 
 ## Current Development
 
-Version: 0.10.4
+Version: 0.10.5
 
 Focus:
-Customization improvements.
+Icon set customization and release preparation.
 
 Planned improvements:
 
@@ -76,13 +76,12 @@ Completed features:
 - Icon depth variation.
 - Device-specific icon behaviours.
 
-Current v0.10.4 goals:
+Current v0.10.5 goals:
 
-- Add particle system customization.
-- Add icon density controls.
-- Add animation intensity controls.
-- Preserve existing depth-based icon scaling behaviour.
-- Improve user control without reducing organic animation quality.
+- Complete release preparation for selectable icon sets.
+- Verify Debian package dependencies.
+- Verify installed settings application and icon set selection.
+- Tag the v0.10.5 release.
 
 Planned customization improvements:
 
@@ -124,7 +123,7 @@ Package:
 
 - Latest release:
 
-  mint-device-screensaver_0.10.3_all.deb
+  mint-device-screensaver_0.10.5_all.deb
 
 - Build command:
 
