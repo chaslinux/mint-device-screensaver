@@ -139,6 +139,54 @@ class SettingsWindow(Gtk.Window):
             0
         )
 
+        #
+        # Icon set.
+        #
+
+        icon_set_title = Gtk.Label(
+            label="Icon Set"
+        )
+
+        layout.pack_start(
+            icon_set_title,
+            False,
+            False,
+            0
+        )
+
+        self.icon_set_combo = Gtk.ComboBoxText()
+        self.icon_set_combo.append_text(
+            "adwaita"
+        )
+
+        self.icon_set_combo.append_text(
+            "gnome-colors"
+        )
+
+        icon_sets = [
+            "adwaita",
+            "gnome-colors"
+        ]
+
+        if self.config.icon_set in icon_sets:
+            self.icon_set_combo.set_active(
+                icon_sets.index(
+                    self.config.icon_set
+                )
+            )
+
+        else:
+            self.icon_set_combo.set_active(
+                0
+            )
+
+        layout.pack_start(
+            self.icon_set_combo,
+            False,
+            False,
+            0
+        )
+
 
         #
         # Particle count.
@@ -370,6 +418,9 @@ class SettingsWindow(Gtk.Window):
             self.style_combo.get_active_text()
         )
 
+        self.config.icon_set = (
+            self.icon_set_combo.get_active_text()
+        )
 
         self.config.save()
 
@@ -402,13 +453,22 @@ class SettingsWindow(Gtk.Window):
             self.config.particle_count
         )
 
-
         styles = [
             "circle",
             "square",
             "star"
         ]
 
+        icon_sets = [
+            "adwaita",
+            "gnome-colors"
+        ]
+
+        self.icon_set_combo.set_active(
+            icon_sets.index(
+                self.config.icon_set
+            )
+        )
 
         self.style_combo.set_active(
             styles.index(

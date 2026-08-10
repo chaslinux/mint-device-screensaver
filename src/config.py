@@ -12,13 +12,15 @@ import configparser
 import logging
 from pathlib import Path
 
-
 from constants import (
     EXIT_ON_MOUSE_MOVE,
     ANIMATION_SPEED,
     BACKGROUND_COLOR,
     PARTICLE_COUNT,
     PARTICLE_STYLE,
+    DEFAULT_ICON_SET,
+    ICON_SET_ADWAITA,
+    ICON_SET_GNOME_COLORS,
 )
 
 
@@ -37,6 +39,7 @@ class Config:
         self.background_color = BACKGROUND_COLOR
         self.particle_count = PARTICLE_COUNT
         self.particle_style = PARTICLE_STYLE
+        self.icon_set = DEFAULT_ICON_SET
 
 
         self.create_default_config()
@@ -104,6 +107,7 @@ speed=1.0
 
 [appearance]
 background=#14141e
+icon_set=adwaita
 
 [particles]
 count=180
@@ -184,7 +188,8 @@ style=circle
         parser["appearance"] = {
             "background": "#{:02x}{:02x}{:02x}".format(
                 *self.background_color
-            )
+            ),
+            "icon_set": self.icon_set,
         }
 
 
@@ -307,13 +312,43 @@ style=circle
                 )
 
 
+
+            if parser.has_option(
+                "appearance",
+                "icon_set"
+            ):
+
+                selected_icon_set = parser.get(
+                    "appearance",
+                    "icon_set"
+                )
+
+
+                if selected_icon_set in (
+                    ICON_SET_ADWAITA,
+                    ICON_SET_GNOME_COLORS
+                ):
+
+                    self.icon_set = selected_icon_set
+
+                else:
+
+                    logging.warning(
+                        "Invalid icon set: %s. Using default.",
+                        selected_icon_set
+                    )
+
+                    self.icon_set = DEFAULT_ICON_SET
+
+
             logging.debug(
-                "Configuration loaded: exit_on_mouse_move=%s speed=%s background=%s particles=%s style=%s",
+                "Configuration loaded: exit_on_mouse_move=%s speed=%s background=%s particles=%s style=%s icon_set=%s",
                 self.exit_on_mouse_move,
                 self.animation_speed,
                 self.background_color,
                 self.particle_count,
-                self.particle_style
+                self.particle_style,
+                self.icon_set
             )
 
 
@@ -368,3 +403,4 @@ style=circle
             )
 
             return BACKGROUND_COLOR
+

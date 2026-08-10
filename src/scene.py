@@ -80,7 +80,8 @@ class Scene:
         self.icons = self.create_layer()
 
         self.icon_effect = IconSystem(
-            self.icons
+            self.icons,
+            self.config
         )
 
 
