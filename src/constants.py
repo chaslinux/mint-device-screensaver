@@ -5,9 +5,27 @@ Global constants used throughout the project.
 from pathlib import Path
 
 
-ICON_DIRECTORY = Path(
-    "/usr/share/icons/Adwaita/scalable/devices"
-)
+#
+# Icon sets.
+#
+
+ICON_SET_ADWAITA = "adwaita"
+ICON_SET_GNOME_COLORS = "gnome-colors"
+
+DEFAULT_ICON_SET = ICON_SET_ADWAITA
+
+
+ICON_DIRECTORIES = {
+
+    ICON_SET_ADWAITA: Path(
+        "/usr/share/icons/Adwaita/scalable/devices"
+    ),
+
+    ICON_SET_GNOME_COLORS: Path(
+        "/usr/share/icons/gnome-colors-common/scalable/apps"
+    ),
+
+}
 
 
 FRAME_RATE = 60
@@ -16,6 +34,7 @@ BACKGROUND_TRANSITION_START = 5.0
 BACKGROUND_TRANSITION_DURATION = 15.0
 
 # Alias used by configuration system
+
 BACKGROUND_COLOR = BACKGROUND_COLOUR
 ANIMATION_SPEED = 1.0
 PARTICLE_COUNT = 180
@@ -31,15 +50,12 @@ LOG_DIRECTORY = (
     "mint-device-screensaver"
 )
 
-
 LOG_FILENAME = (
     LOG_DIRECTORY
     /
     "mint-device-screensaver.log"
 )
 
-
 WINDOW_TITLE = "Mint Device Screensaver"
-
 
 EXIT_ON_MOUSE_MOVE = True

@@ -1,7 +1,7 @@
 """
 icon_loader.py
 
-Loads Adwaita SVG device icons.
+Loads SVG icons from the selected icon set.
 
 This module only handles locating icons.
 Animation is handled elsewhere.
@@ -9,13 +9,14 @@ Animation is handled elsewhere.
 
 import logging
 
-from pathlib import Path
+from constants import (
+    ICON_DIRECTORIES,
+    ICON_SET_ADWAITA,
+    ICON_SET_GNOME_COLORS,
+)
 
-from constants import ICON_DIRECTORY
 
-
-
-DEVICE_ICONS = [
+ADWAITA_ICONS = [
 
     "audio-headphones.svg",
     "camera-web.svg",
@@ -33,17 +34,46 @@ DEVICE_ICONS = [
 ]
 
 
+GNOME_COLORS_ICONS = [
+
+    "blender.svg",
+    "bluetooth.svg",
+    "geany.svg",
+    "inkscape.svg",
+    "internet-mail.svg",
+    "python.svg",
+    "scribus.svg",
+    "seahorse.svg",
+    "tomboy.svg",
+    "utilities-system-monitor.svg",
+    "vim.svg",
+    "vlc.svg",
+
+]
+
+
+ICON_LISTS = {
+
+    ICON_SET_ADWAITA: ADWAITA_ICONS,
+
+    ICON_SET_GNOME_COLORS: GNOME_COLORS_ICONS,
+
+}
+
 
 class IconLoader:
 
 
-    def __init__(self):
+    def __init__(self, icon_set=ICON_SET_ADWAITA):
+
+        self.icon_set = icon_set
 
         self.icons = []
 
 
         logging.debug(
-            "Icon loader initialized."
+            "Icon loader initialized with icon set: %s",
+            self.icon_set
         )
 
 
@@ -51,21 +81,42 @@ class IconLoader:
     def load_icons(self):
 
         """
-        Finds all requested SVG files.
+        Finds all requested SVG files
+        from the selected icon set.
         """
+
+        if self.icon_set not in ICON_LISTS:
+
+            logging.warning(
+                "Unknown icon set: %s. Using Adwaita.",
+                self.icon_set
+            )
+
+            self.icon_set = ICON_SET_ADWAITA
+
+
+        icon_directory = ICON_DIRECTORIES[
+            self.icon_set
+        ]
+
+
+        icon_list = ICON_LISTS[
+            self.icon_set
+        ]
+
 
         logging.debug(
             "Searching for icons in: %s",
-            ICON_DIRECTORY
+            icon_directory
         )
 
 
         self.icons.clear()
 
 
-        for filename in DEVICE_ICONS:
+        for filename in icon_list:
 
-            path = ICON_DIRECTORY / filename
+            path = icon_directory / filename
 
 
             if path.exists():
@@ -90,9 +141,11 @@ class IconLoader:
 
 
         logging.info(
-            "Loaded %s device icons.",
-            len(self.icons)
+            "Loaded %s icons from set '%s'.",
+            len(self.icons),
+            self.icon_set
         )
 
 
         return self.icons
+
