@@ -4,15 +4,17 @@ icon_actor.py
 Represents one animated SVG device icon.
 
 Rendering:
-- SVG -> librsvg -> Cairo -> Clutter.Image
+
+* SVG -> librsvg -> Cairo -> Clutter.Image
 
 Animation:
-- orbital drifting
-- device-specific effects
-- depth variation
-- smooth staggered fade-in
-- subtle depth breathing
-"""
+
+* orbital drifting
+* device-specific effects
+* depth variation
+* smooth staggered fade-in
+* subtle depth breathing
+  """
 
 import math
 import random
@@ -21,21 +23,20 @@ import os
 import cairo
 
 from giimports import (
-    Clutter,
-    Cogl,
-    Rsvg,
+Clutter,
+Cogl,
+Rsvg,
 )
 
-
 class IconActor:
-
 
     def __init__(
         self,
         svg_path,
         layer,
         width=1920,
-        height=1080
+        height=1080,
+        scale_multiplier=1.0
     ):
 
         self.svg_path = svg_path
@@ -44,12 +45,13 @@ class IconActor:
             str(svg_path)
         )
 
+        self.scale_multiplier = scale_multiplier
+
         self.behaviour = self.detect_behaviour()
 
         self.layer = layer
 
         self.time = random.random() * 10
-
 
         #
         # Depth simulation.
@@ -60,7 +62,6 @@ class IconActor:
             1.0
         )
 
-
         #
         # Visible depth scaling.
         #
@@ -70,7 +71,6 @@ class IconActor:
             +
             self.depth * 0.85
         )
-
 
         #
         # Individual breathing variation.
@@ -86,7 +86,6 @@ class IconActor:
             0.05
         )
 
-
         #
         # Fade state.
         #
@@ -99,18 +98,15 @@ class IconActor:
             self.depth * 175
         )
 
-
         self.fade_delay = random.uniform(
             0,
             6
         )
 
-
         self.width = width
         self.height = height
 
         self.image_data = None
-
 
         #
         # Actor.
@@ -121,7 +117,6 @@ class IconActor:
         self.layer.add_child(
             self.actor
         )
-
 
         #
         # Orbit.
@@ -137,7 +132,6 @@ class IconActor:
             max(151, height - 150)
         )
 
-
         self.orbit_x = random.uniform(
             30,
             180
@@ -148,31 +142,25 @@ class IconActor:
             120
         )
 
-
         self.orbit_x *= self.depth
         self.orbit_y *= self.depth
-
 
         self.orbit_speed = random.uniform(
             0.15,
             0.45
         )
 
-
         self.phase = random.uniform(
             0,
             math.pi * 2
         )
 
-
         self.render_svg()
-
 
 
     def detect_behaviour(self):
 
         name = self.icon_name
-
 
         if "headphones" in name:
             return "rotate"
@@ -204,15 +192,23 @@ class IconActor:
         if "ebook" in name:
             return "tilt"
 
-
         return "float"
-
 
 
     def render_svg(self):
 
-        size = 160
+        #
+        # Render every SVG into the same target canvas.
+        #
+        # GNOME Colors icons are commonly 48x48 while the
+        # Adwaita device icons use different intrinsic sizes.
+        # Explicitly scaling the SVG here keeps the visual
+        # rendering size consistent between icon sets.
+        #
 
+        size = int(
+            160 * self.scale_multiplier
+        )
 
         surface = cairo.ImageSurface(
             cairo.FORMAT_ARGB32,
@@ -220,32 +216,72 @@ class IconActor:
             size
         )
 
-
         context = cairo.Context(
             surface
         )
-
 
         handle = Rsvg.Handle.new_from_file(
             str(self.svg_path)
         )
 
+        dimensions = handle.get_dimensions()
+
+        svg_width = dimensions.width
+        svg_height = dimensions.height
+
+        if (
+            svg_width <= 0
+            or
+            svg_height <= 0
+        ):
+
+            raise ValueError(
+                "Invalid SVG dimensions for: "
+                + str(self.svg_path)
+            )
+
+        #
+        # Preserve the SVG aspect ratio while fitting the
+        # artwork into the target square.
+        #
+
+        scale = min(
+            size / svg_width,
+            size / svg_height
+        )
+
+        rendered_width = svg_width * scale
+        rendered_height = svg_height * scale
+
+        offset_x = (
+            size - rendered_width
+        ) / 2
+
+        offset_y = (
+            size - rendered_height
+        ) / 2
+
+        context.translate(
+            offset_x,
+            offset_y
+        )
+
+        context.scale(
+            scale,
+            scale
+        )
 
         handle.render_cairo(
             context
         )
 
-
         surface.flush()
-
 
         self.image_data = bytes(
             surface.get_data()
         )
 
-
         image = Clutter.Image()
-
 
         image.set_data(
             self.image_data,
@@ -255,11 +291,9 @@ class IconActor:
             surface.get_stride()
         )
 
-
         self.actor.set_content(
             image
         )
-
 
         #
         # Keep SVG resolution.
@@ -270,14 +304,11 @@ class IconActor:
             size
         )
 
-
         self.actor.set_opacity(
             0
         )
 
-
         self.actor.show()
-
 
 
     def update(
@@ -288,7 +319,6 @@ class IconActor:
     ):
 
         self.time += delta
-
 
         #
         # Fade in.
@@ -308,16 +338,13 @@ class IconActor:
                 0.8
             )
 
-
             if self.opacity > self.target_opacity:
 
                 self.opacity = self.target_opacity
 
-
             self.actor.set_opacity(
                 int(self.opacity)
             )
-
 
         #
         # Depth breathing.
@@ -333,12 +360,10 @@ class IconActor:
             self.breath_amount
         )
 
-
         self.actor.set_scale(
             breathing_scale,
             breathing_scale
         )
-
 
         #
         # Orbit movement.
@@ -356,7 +381,6 @@ class IconActor:
             self.orbit_x
         )
 
-
         y = (
             self.home_y
             +
@@ -369,12 +393,10 @@ class IconActor:
             self.orbit_y
         )
 
-
         self.actor.set_position(
             x,
             y
         )
-
 
         #
         # Device effects.
@@ -390,7 +412,6 @@ class IconActor:
                 0
             )
 
-
         elif self.behaviour == "spin":
 
             self.actor.set_rotation(
@@ -401,7 +422,6 @@ class IconActor:
                 0
             )
 
-
         elif self.behaviour == "tilt":
 
             self.actor.set_rotation(
@@ -411,7 +431,6 @@ class IconActor:
                 0,
                 0
             )
-
 
         elif self.behaviour == "pulse":
 
@@ -425,12 +444,10 @@ class IconActor:
                 0.1
             )
 
-
             self.actor.set_scale(
                 breathing_scale * pulse,
                 breathing_scale * pulse
             )
-
 
         elif self.behaviour == "bounce":
 
@@ -438,7 +455,6 @@ class IconActor:
                 x,
                 y + math.sin(self.time * 2) * 20
             )
-
 
         elif self.behaviour == "side":
 
