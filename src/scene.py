@@ -69,7 +69,8 @@ class Scene:
         self.particle_effect = ParticleSystem(
             self.particles,
             self.config.particle_count,
-            self.config.particle_style
+            self.config.particle_style,
+            self.config.animation_intensity
         )
 
         logging.debug(
@@ -81,7 +82,8 @@ class Scene:
 
         self.icon_effect = IconSystem(
             self.icons,
-            self.config
+            self.config,
+            self.config.animation_intensity
         )
 
 

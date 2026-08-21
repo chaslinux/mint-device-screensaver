@@ -15,6 +15,7 @@ from pathlib import Path
 from constants import (
     EXIT_ON_MOUSE_MOVE,
     ANIMATION_SPEED,
+    ANIMATION_INTENSITY,
     BACKGROUND_COLOR,
     PARTICLE_COUNT,
     PARTICLE_STYLE,
@@ -39,6 +40,7 @@ class Config:
 
         self.exit_on_mouse_move = EXIT_ON_MOUSE_MOVE
         self.animation_speed = ANIMATION_SPEED
+        self.animation_intensity = ANIMATION_INTENSITY
         self.background_color = BACKGROUND_COLOR
         self.particle_count = PARTICLE_COUNT
         self.particle_style = PARTICLE_STYLE
@@ -107,6 +109,7 @@ exit_on_mouse_move=true
 
 [animation]
 speed=1.0
+intensity=1.0
 
 [appearance]
 background=#14141e
@@ -184,9 +187,11 @@ style=circle
         parser["animation"] = {
             "speed": str(
                 self.animation_speed
+            ),
+            "intensity": str(
+                self.animation_intensity
             )
         }
-
 
         parser["appearance"] = {
             "background": "#{:02x}{:02x}{:02x}".format(
@@ -243,7 +248,6 @@ style=circle
 
             parser.read(path)
 
-
             if parser.has_option(
                 "general",
                 "exit_on_mouse_move"
@@ -255,8 +259,6 @@ style=circle
                         "exit_on_mouse_move"
                     )
                 )
-
-
 
             if parser.has_option(
                 "animation",
@@ -270,7 +272,17 @@ style=circle
                     )
                 )
 
+            if parser.has_option(
+                "animation",
+                "intensity"
+            ):
 
+                self.animation_intensity = (
+                    parser.getfloat(
+                        "animation",
+                        "intensity"
+                    )
+                )
 
             if parser.has_option(
                 "particles",

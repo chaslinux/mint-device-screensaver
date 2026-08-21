@@ -266,19 +266,24 @@ class Particle:
         self,
         delta,
         width,
-        height
+        height,
+        intensity
     ):
 
         self.x += (
             self.speed_x
             *
             delta
+            *
+            intensity
         )
 
         self.y += (
             self.speed_y
             *
             delta
+            *
+            intensity
         )
 
 
@@ -295,8 +300,17 @@ class Particle:
             math.sin(self.phase)
             *
             0.45
+            *
+            intensity
         )
 
+        brightness = max(
+            0.0,
+            min(
+                1.0,
+                brightness
+            )
+        )
 
         self.actor.set_opacity(
             int(
@@ -338,12 +352,14 @@ class ParticleSystem:
     def __init__(
         self,
         layer,
-        count=180,
-        style="circle"
+        count,
+        style,
+        intensity
     ):
 
         self.layer = layer
         self.style = style
+        self.intensity = intensity
 
         self.particles = []
 
@@ -396,5 +412,6 @@ class ParticleSystem:
             particle.update(
                 delta,
                 self.width,
-                self.height
+                self.height,
+                self.intensity
             )

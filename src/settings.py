@@ -47,18 +47,6 @@ class SettingsWindow(Gtk.Window):
         )
 
 
-        title = Gtk.Label(
-            label="Mint Device Screensaver Settings"
-        )
-
-        layout.pack_start(
-            title,
-            False,
-            False,
-            0
-        )
-
-
         speed_title = Gtk.Label(
             label="Animation Speed"
         )
@@ -89,6 +77,42 @@ class SettingsWindow(Gtk.Window):
 
         layout.pack_start(
             self.speed_scale,
+            False,
+            False,
+            0
+        )
+
+
+        intensity_title = Gtk.Label(
+            label="Animation Intensity"
+        )
+
+        layout.pack_start(
+            intensity_title,
+            False,
+            False,
+            0
+        )
+
+
+        self.intensity_scale = Gtk.Scale.new_with_range(
+            Gtk.Orientation.HORIZONTAL,
+            0.25,
+            2.0,
+            0.25
+        )
+
+        self.intensity_scale.set_value(
+            self.config.animation_intensity
+        )
+
+        self.intensity_scale.set_digits(
+            2
+        )
+
+
+        layout.pack_start(
+            self.intensity_scale,
             False,
             False,
             0
@@ -405,6 +429,9 @@ class SettingsWindow(Gtk.Window):
             self.speed_scale.get_value()
         )
 
+        self.config.animation_intensity = (
+            self.intensity_scale.get_value()
+        )
 
         self.config.exit_on_mouse_move = (
             self.mouse_check.get_active()
@@ -455,6 +482,9 @@ class SettingsWindow(Gtk.Window):
             self.config.animation_speed
         )
 
+        self.intensity_scale.set_value(
+            self.config.animation_intensity
+        )
 
         self.mouse_check.set_active(
             self.config.exit_on_mouse_move

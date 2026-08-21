@@ -16,7 +16,7 @@ from constants import (
 
 class IconSystem:
 
-    def __init__(self, layer, config):
+    def __init__(self, layer, config, intensity):
 
         logging.debug(
             "Initializing icon system."
@@ -24,6 +24,7 @@ class IconSystem:
 
         self.layer = layer
         self.config = config
+        self.intensity = intensity
 
         self.icons = []
 
@@ -100,5 +101,6 @@ class IconSystem:
             icon.update(
                 delta,
                 self.width,
-                self.height
+                self.height,
+                self.intensity
             )

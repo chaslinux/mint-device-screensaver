@@ -315,7 +315,8 @@ class IconActor:
         self,
         delta,
         width,
-        height
+        height,
+        intensity
     ):
 
         self.time += delta
@@ -358,6 +359,8 @@ class IconActor:
             )
             *
             self.breath_amount
+            *
+            intensity
         )
 
         self.actor.set_scale(
@@ -379,6 +382,8 @@ class IconActor:
             )
             *
             self.orbit_x
+            *
+            intensity
         )
 
         y = (
@@ -391,6 +396,8 @@ class IconActor:
             )
             *
             self.orbit_y
+            *
+            intensity
         )
 
         self.actor.set_position(
@@ -406,7 +413,7 @@ class IconActor:
 
             self.actor.set_rotation(
                 Clutter.RotateAxis.Z_AXIS,
-                self.time * 10,
+                self.time * 10 * intensity,
                 0,
                 0,
                 0
@@ -416,7 +423,7 @@ class IconActor:
 
             self.actor.set_rotation(
                 Clutter.RotateAxis.Z_AXIS,
-                self.time * 35,
+                self.time * 35 * intensity,
                 0,
                 0,
                 0
@@ -426,7 +433,7 @@ class IconActor:
 
             self.actor.set_rotation(
                 Clutter.RotateAxis.Z_AXIS,
-                math.sin(self.time) * 8,
+                math.sin(self.time) * 8 * intensity,
                 0,
                 0,
                 0
@@ -442,6 +449,8 @@ class IconActor:
                 )
                 *
                 0.1
+                *
+                intensity
             )
 
             self.actor.set_scale(
@@ -453,12 +462,12 @@ class IconActor:
 
             self.actor.set_position(
                 x,
-                y + math.sin(self.time * 2) * 20
+                y + math.sin(self.time * 2) * 20 * intensity
             )
 
         elif self.behaviour == "side":
 
             self.actor.set_position(
-                x + math.sin(self.time) * 30,
+                x + math.sin(self.time) * 30 * intensity,
                 y
             )
