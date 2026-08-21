@@ -163,9 +163,24 @@ class SettingsWindow(Gtk.Window):
             "gnome-colors"
         )
 
+        self.icon_set_combo.append_text(
+            "papirus-energy"
+        )
+
+        self.icon_set_combo.append_text(
+            "papirus-cool"
+        )
+
+        self.icon_set_combo.append_text(
+            "papirus-eclectic"
+        )
+
         icon_sets = [
             "adwaita",
-            "gnome-colors"
+            "gnome-colors",
+            "papirus-energy",
+            "papirus-cool",
+            "papirus-eclectic"
         ]
 
         if self.config.icon_set in icon_sets:
@@ -461,7 +476,10 @@ class SettingsWindow(Gtk.Window):
 
         icon_sets = [
             "adwaita",
-            "gnome-colors"
+            "gnome-colors",
+            "papirus-energy",
+            "papirus-cool",
+            "papirus-eclectic"
         ]
 
         self.icon_set_combo.set_active(

@@ -11,6 +11,9 @@ from pathlib import Path
 
 ICON_SET_ADWAITA = "adwaita"
 ICON_SET_GNOME_COLORS = "gnome-colors"
+ICON_SET_PAPIRUS_ENERGY = "papirus-energy"
+ICON_SET_PAPIRUS_COOL = "papirus-cool"
+ICON_SET_PAPIRUS_ECLECTIC = "papirus-eclectic"
 
 DEFAULT_ICON_SET = ICON_SET_ADWAITA
 
@@ -23,6 +26,18 @@ ICON_DIRECTORIES = {
 
     ICON_SET_GNOME_COLORS: Path(
         "/usr/share/icons/gnome-colors-common/scalable/apps"
+    ),
+
+    ICON_SET_PAPIRUS_ENERGY: Path(
+        "/usr/share/icons/Papirus/128x128/apps"
+    ),
+
+    ICON_SET_PAPIRUS_COOL: Path(
+        "/usr/share/icons/Papirus/128x128/apps"
+    ),
+
+    ICON_SET_PAPIRUS_ECLECTIC: Path(
+        "/usr/share/icons/Papirus/128x128/apps"
     ),
 
 }
@@ -40,6 +55,9 @@ ICON_SCALE_MULTIPLIERS = {
 
     ICON_SET_ADWAITA: 1.0,
     ICON_SET_GNOME_COLORS: 1.0,
+    ICON_SET_PAPIRUS_ENERGY: 1.0,
+    ICON_SET_PAPIRUS_COOL: 1.0,
+    ICON_SET_PAPIRUS_ECLECTIC: 1.0,
 
 }
 

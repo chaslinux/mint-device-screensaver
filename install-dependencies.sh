@@ -32,6 +32,7 @@ sudo apt install -y \
     librsvg2-2 \
     adwaita-icon-theme \
     gnome-colors-common \
+    papirus-icon-theme \
     debhelper
 
 

@@ -21,6 +21,9 @@ from constants import (
     DEFAULT_ICON_SET,
     ICON_SET_ADWAITA,
     ICON_SET_GNOME_COLORS,
+    ICON_SET_PAPIRUS_ENERGY,
+    ICON_SET_PAPIRUS_COOL,
+    ICON_SET_PAPIRUS_ECLECTIC,
 )
 
 
@@ -326,7 +329,10 @@ style=circle
 
                 if selected_icon_set in (
                     ICON_SET_ADWAITA,
-                    ICON_SET_GNOME_COLORS
+                    ICON_SET_GNOME_COLORS,
+                    ICON_SET_PAPIRUS_ENERGY,
+                    ICON_SET_PAPIRUS_COOL,
+                    ICON_SET_PAPIRUS_ECLECTIC
                 ):
 
                     self.icon_set = selected_icon_set

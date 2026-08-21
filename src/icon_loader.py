@@ -13,6 +13,9 @@ from constants import (
     ICON_DIRECTORIES,
     ICON_SET_ADWAITA,
     ICON_SET_GNOME_COLORS,
+    ICON_SET_PAPIRUS_ENERGY,
+    ICON_SET_PAPIRUS_COOL,
+    ICON_SET_PAPIRUS_ECLECTIC,
 )
 
 
@@ -52,11 +55,71 @@ GNOME_COLORS_ICONS = [
 ]
 
 
+PAPIRUS_ENERGY_ICONS = [
+
+    "aseprite.svg",
+    "blender.svg",
+    "cuphead.svg",
+    "celeste.svg",
+    "dead-cells.svg",
+    "crunchyroll.svg",
+    "clementine.svg",
+    "duckstation.svg",
+    "dota2.svg",
+    "endless-sky.svg",
+    "enter-the-gungeon.svg",
+    "bastion.svg",
+
+]
+
+
+PAPIRUS_COOL_ICONS = [
+
+    "audacity.svg",
+    "bitwig-studio.svg",
+    "cawbird.svg",
+    "citra.svg",
+    "discord.svg",
+    "docker-desktop.svg",
+    "element-desktop.svg",
+    "falkon.svg",
+    "feather.svg",
+    "darktable.svg",
+    "dust3d.svg",
+    "electron.svg",
+
+]
+
+
+PAPIRUS_ECLECTIC_ICONS = [
+
+    "apple-music.svg",
+    "ardour.svg",
+    "barony.svg",
+    "cheese.svg",
+    "chess.svg",
+    "colorpicker.svg",
+    "digikam.svg",
+    "deezer.svg",
+    "dino.svg",
+    "dragon-ball-online-global.svg",
+    "etcher.svg",
+    "evernote.svg",
+
+]
+
+
 ICON_LISTS = {
 
     ICON_SET_ADWAITA: ADWAITA_ICONS,
 
     ICON_SET_GNOME_COLORS: GNOME_COLORS_ICONS,
+
+    ICON_SET_PAPIRUS_ENERGY: PAPIRUS_ENERGY_ICONS,
+
+    ICON_SET_PAPIRUS_COOL: PAPIRUS_COOL_ICONS,
+
+    ICON_SET_PAPIRUS_ECLECTIC: PAPIRUS_ECLECTIC_ICONS,
 
 }
 
