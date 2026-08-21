@@ -1,11 +1,21 @@
+mint-device-screensaver (0.10.6) noble; urgency=medium
+
+  * Added Papirus Energy icon set.
+  * Added Papirus Cool icon set.
+  * Added Papirus Eclectic icon set.
+  * Added Papirus icon theme as a package dependency.
+  * Added Papirus icon set selection to the GTK settings application.
+
+ -- chaslinux <chaslinux@gmail.com>  Fri, 21 Aug 2026 00:00:00 -0400
+
 mint-device-screensaver (0.10.5) noble; urgency=medium
 
-  - Added selectable Adwaita and GNOME Colors icon sets.
-  - Added icon set selection to the GTK settings application.
-  - Added icon scaling adjustments for different icon sets.
-  - Added GNOME Colors icon theme as a package dependency.
+  * Added selectable Adwaita and GNOME Colors icon sets.
+  * Added icon set selection to the GTK settings application.
+  * Added icon scaling adjustments for different icon sets.
+  * Added GNOME Colors icon theme as a package dependency.
 
- -- chaslinux <chaslinux@gmail.com> Mon, 10 Aug 2026 13:00:00 -0400
+ -- chaslinux <chaslinux@gmail.com>  Mon, 10 Aug 2026 13:00:00 -0400
 
 mint-device-screensaver (0.10.4) noble; urgency=medium
 
