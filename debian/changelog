@@ -1,3 +1,13 @@
+mint-device-screensaver (0.10.7) noble; urgency=medium
+
+  * Added configurable animation intensity.
+  * Added animation intensity control to the GTK settings application.
+  * Added persistent animation intensity configuration.
+  * Applied animation intensity to particle and icon animations.
+  * Added particle opacity bounds protection for higher intensity values.
+
+ -- chaslinux <chaslinux@gmail.com>  Fri, 21 Aug 2026 15:00:00 -0400
+
 mint-device-screensaver (0.10.6) noble; urgency=medium
 
   * Added Papirus Energy icon set.

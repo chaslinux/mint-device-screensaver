@@ -2,17 +2,21 @@
 
 ## Current Development
 
-Version: 0.10.6
+Version: 0.10.7
 
 Focus:
-Papirus icon sets and release preparation.
+Animation intensity and release preparation.
 
-Current v0.10.6 goals:
+Current v0.10.7 goals:
 
-- Complete release preparation for Papirus icon sets.
-- Verify Debian package dependencies.
-- Verify installed settings application and icon set selection.
-- Tag the v0.10.6 release.
+- Complete release preparation for animation intensity.
+- Verify animation intensity in the settings application.
+- Verify animation intensity persists after saving and reopening settings.
+- Verify particle and icon animations respond correctly to intensity changes.
+- Verify higher intensity values do not cause rendering errors.
+- Build and install the Debian package.
+- Complete final release verification.
+- Tag the v0.10.7 release.
 
 Current features:
 
@@ -21,6 +25,8 @@ Current features:
 - Animated background colour transition.
 - Floating SVG device icons.
 - Particle background effects.
+- Configurable animation speed.
+- Configurable animation intensity.
 - Configurable particle count.
 - Configurable particle style.
 - Icon fade-in animation.
@@ -31,6 +37,7 @@ Current features:
 - Selectable Papirus Energy icon set.
 - Selectable Papirus Cool icon set.
 - Selectable Papirus Eclectic icon set.
+- Persistent animation settings.
 - Persistent icon set configuration.
 - D-Bus inhibition of the Cinnamon screensaver.
 - Proper unlock return to the Cinnamon session.
@@ -38,9 +45,9 @@ Current features:
 
 Package:
 
-- Latest release:
+- Target release:
 
-  mint-device-screensaver_0.10.6_all.deb
+  mint-device-screensaver_0.10.7_all.deb
 
 - Build command:
 
@@ -78,19 +85,33 @@ Icon sets:
 
 Release verification:
 
-- Debian package builds successfully.
-- Debian package installs successfully.
-- Papirus icon theme is declared as a package dependency.
 - All Papirus Energy icons load successfully.
 - All Papirus Cool icons load successfully.
 - All Papirus Eclectic icons load successfully.
 - Icon set selection works in the GTK settings application.
+- Source compiles successfully.
+- git diff --check passes.
+- Animation intensity defaults to 1.0.
+- Animation intensity can be adjusted from 0.25 to 2.0.
+- Animation intensity persists after saving and reopening settings.
+- Particle animation responds correctly to intensity changes.
+- Icon animation responds correctly to intensity changes.
+- Higher intensity values do not produce particle opacity errors.
+- Debian package builds successfully.
+- Debian package installs successfully.
+- Installed settings application launches successfully.
+- Installed screensaver launches successfully.
+- Papirus icon theme is declared as a package dependency.
 - Icon set selection persists after saving and reopening settings.
 - Papirus icons display correctly in the installed screensaver.
 
 Next tasks:
 
-- Tag the v0.10.6 release.
+- Build the 0.10.7 Debian package.
+- Install and test the package.
+- Complete final release verification.
+- Commit the release preparation changes.
+- Tag the v0.10.7 release.
 - Push the release commit and tag.
 
 ## Previous Release
