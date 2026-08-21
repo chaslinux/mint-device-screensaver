@@ -5,8 +5,9 @@ Main application controller.
 """
 
 import logging
-import subprocess
 
+from giimports import Gio
+from giimports import GLib
 from giimports import Gtk
 
 from config import Config
@@ -39,111 +40,130 @@ class Application:
 
 
         #
-        # Original Cinnamon idle-delay.
+        # Cinnamon screensaver inhibition.
         #
-        # This is saved when the screensaver starts and restored
-        # when the screensaver exits.
+        # The D-Bus connection must remain alive while the
+        # inhibition is active. Cinnamon automatically removes
+        # the inhibition if this connection disappears.
         #
 
-        self.original_idle_delay = None
+        self.screensaver_bus = None
 
+        self.screensaver_proxy = None
 
-
-    def get_idle_delay(self):
-
-        result = subprocess.check_output(
-            [
-                "gsettings",
-                "get",
-                "org.cinnamon.desktop.session",
-                "idle-delay"
-            ],
-            text=True
-        ).strip()
-
-
-        return int(
-            result.split()[-1]
-        )
-
-
-
-    def set_idle_delay(self, value):
-
-        subprocess.run(
-            [
-                "gsettings",
-                "set",
-                "org.cinnamon.desktop.session",
-                "idle-delay",
-                str(value)
-            ],
-            check=True
-        )
+        self.screensaver_inhibit_cookie = None
 
 
 
     def inhibit_cinnamon_screensaver(self):
 
         logging.debug(
-            "Reading Cinnamon idle-delay."
+            "Connecting to Cinnamon session manager."
         )
 
 
-        self.original_idle_delay = (
-            self.get_idle_delay()
+        self.screensaver_bus = (
+            Gio.bus_get_sync(
+                Gio.BusType.SESSION,
+                None
+            )
+        )
+
+
+        self.screensaver_proxy = (
+            Gio.DBusProxy.new_sync(
+                self.screensaver_bus,
+                Gio.DBusProxyFlags.NONE,
+                None,
+                "org.gnome.SessionManager",
+                "/org/gnome/SessionManager",
+                "org.gnome.SessionManager",
+                None
+            )
         )
 
 
         logging.debug(
-            "Original Cinnamon idle-delay: %s",
-            self.original_idle_delay
+            "Requesting Cinnamon screensaver inhibition."
         )
 
 
-        self.set_idle_delay(
-            0
+        result = self.screensaver_proxy.call_sync(
+            "Inhibit",
+            GLib.Variant(
+                "(susu)",
+                (
+                    "mint-device-screensaver",
+                    0,
+                    "Mint Device Screensaver is running",
+                    8,
+                ),
+            ),
+            Gio.DBusCallFlags.NONE,
+            -1,
+            None
+        )
+
+
+        self.screensaver_inhibit_cookie = (
+            result.unpack()[0]
         )
 
 
         logging.debug(
-            "Cinnamon idle-delay disabled."
+            "Cinnamon screensaver inhibited. Cookie: %s",
+            self.screensaver_inhibit_cookie
         )
 
 
 
-    def restore_cinnamon_screensaver(self):
+    def release_cinnamon_screensaver_inhibition(self):
 
-        if self.original_idle_delay is None:
+        if self.screensaver_inhibit_cookie is None:
 
             return
 
 
         logging.debug(
-            "Restoring Cinnamon idle-delay: %s",
-            self.original_idle_delay
+            "Releasing Cinnamon screensaver inhibition. "
+            "Cookie: %s",
+            self.screensaver_inhibit_cookie
         )
 
 
         try:
 
-            self.set_idle_delay(
-                self.original_idle_delay
+            self.screensaver_proxy.call_sync(
+                "Uninhibit",
+                GLib.Variant(
+                    "(u)",
+                    (
+                        self.screensaver_inhibit_cookie,
+                    ),
+                ),
+                Gio.DBusCallFlags.NONE,
+                -1,
+                None
             )
 
+
             logging.debug(
-                "Cinnamon idle-delay restored."
+                "Cinnamon screensaver inhibition released."
             )
 
         except Exception:
 
             logging.exception(
-                "Failed to restore Cinnamon idle-delay."
+                "Failed to release Cinnamon screensaver inhibition."
             )
 
         finally:
 
-            self.original_idle_delay = None
+            self.screensaver_inhibit_cookie = None
+
+            self.screensaver_proxy = None
+
+            self.screensaver_bus = None
 
 
 
@@ -177,5 +197,5 @@ class Application:
 
         finally:
 
-            self.restore_cinnamon_screensaver()
+            self.release_cinnamon_screensaver_inhibition()
 
